@@ -1,0 +1,503 @@
+# Flux IOC de départ. PARTIEL : il ne contient pas toutes les versions compromises.
+# confidence : confirmed (valeur lue telle quelle sur la page source) | reported
+schema: 1
+sequence: 1
+generated: 2026-12-30
+indicators:
+  - id: IOC-0001
+    type: package
+    value: 'keyv'
+    versions: ['6.0.0']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0002
+    type: package
+    value: 'flat-cache'
+    versions: ['6.1.24']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0003
+    type: package
+    value: 'file-entry-cache'
+    versions: ['11.1.6']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0004
+    type: package
+    value: 'cacheable-request'
+    versions: ['13.0.20']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0005
+    type: package
+    value: 'cacheable'
+    versions: ['2.5.1']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0006
+    type: package
+    value: '@cacheable/memory'
+    versions: ['2.2.1']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0007
+    type: package
+    value: 'cache-manager'
+    versions: ['7.2.10']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0008
+    type: package
+    value: '@cacheable/node-cache'
+    versions: ['3.1.2']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0009
+    type: package
+    value: '@cacheable/utils'
+    versions: ['2.5.1']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0010
+    type: package
+    value: '@cacheable/net'
+    versions: ['2.1.1']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0011
+    type: package
+    value: 'ecto'
+    versions: ['5.0.1']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0012
+    type: package
+    value: '@deliveroo/reevent'
+    versions: ['1.0.1']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0013
+    type: package
+    value: '@or-sdk/invitations'
+    versions: ['1.4.9']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0014
+    type: package
+    value: '@picsart/ai-sdk'
+    versions: ['3.32.2']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0015
+    type: package
+    value: '@qlik/embed-runtime'
+    versions: ['1.6.4']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0016
+    type: package
+    value: 'picasso.js'
+    versions: ['2.11.6']
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0017
+    type: package
+    value: 'axios'
+    versions: ['1.14.1', '0.30.4']
+    campaign: axios-2026-03
+    date: 2026-03-31
+    sources:
+      - https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-002/
+      - https://snyk.io/blog/axios-npm-package-compromised-supply-chain-attack-delivers-cross-platform/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0018
+    type: package
+    value: 'plain-crypto-js'
+    versions: ['4.2.1']
+    campaign: axios-2026-03
+    date: 2026-03-31
+    sources:
+      - https://snyk.io/blog/axios-npm-package-compromised-supply-chain-attack-delivers-cross-platform/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0019
+    type: package
+    value: 'tensorlake'
+    versions: ['0.5.144']
+    campaign: mini-shai-hulud-tensorlake
+    date: 2026-10-08
+    sources:
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0020
+    type: package
+    value: '@tanstack/react-router'
+    versions: ['1.169.5', '1.169.8']
+    campaign: mini-shai-hulud-tanstack
+    date: 2026-05-11
+    sources:
+      - https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0021
+    type: package
+    value: '@tanstack/router-core'
+    versions: ['1.169.5', '1.169.8']
+    campaign: mini-shai-hulud-tanstack
+    date: 2026-05-11
+    sources:
+      - https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0022
+    type: sha256
+    value: '54dc7ea54a1317cca0e890a2770630cf7fa6c97813e0cb9d2caa93012b350668'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0023
+    type: sha256
+    value: 'fd3ca4007b225fdf8de7af4345a19179d5efa8c4bb9205f88cda806e5684b1eb'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0024
+    type: sha256
+    value: '9fc2570b7cef51c1b8df116d144d11ff4096357be7d2c4c6367cfc2509cf1bcc'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0025
+    type: sha256
+    value: '927387d0cfac1118df4b383decc2ea6ba49c9d2f98b47098bcbcba1efc026e1f'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0026
+    type: sha256
+    value: '14eb4ce01dd4307759887ff819359b70d7d9ff709ecde039a5abc1aac325b128'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0027
+    type: sha256
+    value: '3f3f42d072bd36860ab7bd7fb5e10ac0d22c741c13c89505ccd6ec0ea572eea7'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0028
+    type: sha256
+    value: '29ac906c8bd801dfe1cb39596197df49f80fff2270b3e7fbab52278c24e4f1a7'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0029
+    type: sha256
+    value: '619c56acf572df75b6004a6fc013c80900316a76099b241d64312da3a44f10b4'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0030
+    type: sha256
+    value: '25a0735d0db7dc40e5d45ce42d9c106067e6a66e184d967cfecfab17c3bcb5ef'
+    campaign: mini-shai-hulud-tensorlake
+    date: 2026-10-08
+    sources:
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0031
+    type: sha256
+    value: 'b50a00900399ba99fb6ce1fc151519cb99d44320ef2a631f2237e1aea0ad6fec'
+    campaign: mini-shai-hulud-tensorlake
+    date: 2026-10-08
+    sources:
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0032
+    type: sha256
+    value: '03aa53f01b5b0fc4899c44041da90d7c5aa29fd90e4d99a5b70270f672ee43e1'
+    campaign: mini-shai-hulud-tensorlake
+    date: 2026-10-08
+    sources:
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0033
+    type: sha256
+    value: 'ab4fcadaec49c03278063dd269ea5eef82d24f2124a8e15d7b90f2fa8601266c'
+    campaign: mini-shai-hulud-tanstack
+    date: 2026-05-11
+    sources:
+      - https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0034
+    type: domain
+    value: 'npm-cache.com'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0035
+    type: domain
+    value: 'awqhnjewqjkl.icu'
+    campaign: chaindrop
+    date: 2026-08-05
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0036
+    type: domain
+    value: 'pypi-get.com'
+    campaign: chaindrop
+    date: 2026-08-05
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0037
+    type: domain
+    value: 'js-mirror.com'
+    campaign: chaindrop
+    date: 2026-08-05
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0038
+    type: domain
+    value: 'iseekaigogo.com'
+    campaign: mini-shai-hulud-tensorlake
+    date: 2026-10-08
+    sources:
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0039
+    type: domain
+    value: 'sfrclak.com'
+    campaign: axios-2026-03
+    date: 2026-03-31
+    sources:
+      - https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-002/
+      - https://snyk.io/blog/axios-npm-package-compromised-supply-chain-attack-delivers-cross-platform/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0040
+    type: domain
+    value: 'git-tanstack.com'
+    campaign: mini-shai-hulud-tanstack
+    date: 2026-05-11
+    sources:
+      - https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0041
+    type: domain
+    value: 'filev2.getsession.org'
+    campaign: mini-shai-hulud-tanstack
+    date: 2026-05-11
+    sources:
+      - https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0042
+    type: domain
+    value: 'api.masscan.cloud'
+    campaign: mini-shai-hulud-tanstack
+    date: 2026-05-11
+    sources:
+      - https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0043
+    type: contract
+    value: '0xE1f2395ee43e45A1556EC6438a88c31B83493103'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0044
+    type: contract
+    value: '0xb614155Fd88114d40549b259457Bcf921Df091B9'
+    campaign: mini-shai-hulud-tensorlake
+    date: 2026-10-08
+    sources:
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0045
+    type: string
+    value: 'thebeautifulmarchoftime'
+    campaign: mini-shai-hulud
+    date: 2026-08-04
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0046
+    type: string
+    value: 'Shai-Hulud: Here We Go Again'
+    campaign: mini-shai-hulud
+    date: 2026-08-04
+    sources:
+      - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0047
+    type: string
+    value: 'IfYouBlockThisAPIKeyItWillCrashTheLiveProductionServersOfAllThirdPartyClients'
+    campaign: chaindrop
+    date: 2026-08-04
+    sources:
+      - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0048
+    type: string
+    value: 'IfYouRevokeThisTokenItWillWipeTheComputerOfTheOwner'
+    campaign: mini-shai-hulud-tanstack
+    date: 2026-05-11
+    sources:
+      - https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0049
+    type: string
+    value: 'WORMTAG = ''tensrlake'''
+    campaign: mini-shai-hulud-tensorlake
+    date: 2026-10-08
+    sources:
+      - https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0050
+    type: string
+    value: 'Sha1-Hulud: The Second Coming'
+    campaign: shai-hulud-2
+    date: 2025-11-25
+    sources:
+      - https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+    confidence: confirmed
+    review_after: 2027-03-31
+  - id: IOC-0051
+    type: sha256
+    value: 'a3894003ad1d293ba96d77881ccd2071446dc3f65f434669b49b3da92421901a'
+    campaign: shai-hulud-2
+    date: 2025-11-25
+    sources:
+      - https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+    confidence: reported
+    review_after: 2027-03-31
+  - id: IOC-0052
+    type: sha256
+    value: '62ee164b9b306250c1172583f138c9614139264f889fa99614903c12755468d0'
+    campaign: shai-hulud-2
+    date: 2025-11-25
+    sources:
+      - https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/
+    confidence: reported
+    review_after: 2027-03-31

@@ -1,0 +1,17 @@
+# Noms très répandus que des attaquants imitent. Liste choisie à la main, PAS un classement
+# de téléchargements. Extensible par l'utilisateur.
+accepts ajv angular ansi-regex ansi-styles async autoprefixer aws-sdk axios babel-core bcrypt bluebird
+body-parser bootstrap braces browserslist buffer cacheable chalk chokidar classnames cliui color
+color-convert color-name colors commander concurrently cookie cors cross-env cross-spawn crypto-js
+css-loader dayjs debug deepmerge dotenv electron esbuild escape-html eslint execa express fast-glob
+fastify figlet file-entry-cache flat-cache form-data fs-extra glob got graphql handlebars helmet husky
+inquirer is-glob jest jquery js-yaml jsdom json5 jsonwebtoken keyv koa lodash lru-cache marked mime
+minimatch minimist mkdirp mocha moment mongodb mongoose ms multer mysql mysql2 nanoid next node-fetch
+node-gyp nodemailer nodemon object-assign once ora path-to-regexp pg picocolors picomatch pino postcss
+prettier prisma prop-types puppeteer qs query-string ramda react react-dom react-router redis redux
+request rimraf rollup rxjs sass semver sequelize sharp shelljs socket.io source-map sqlite3 string-width
+strip-ansi styled-components stripe supports-color svelte tailwindcss tar tslib typescript uglify-js
+underscore undici uuid validator vite vue webpack winston wrap-ansi ws xml2js yaml yargs zod
+@angular/core @babel/core @babel/preset-env @nestjs/core @types/express @types/node @types/react
+@tanstack/react-query @vue/cli @aws-sdk/client-s3 @prisma/client @sveltejs/kit
+preact

@@ -1,0 +1,20 @@
+# Première publication (actions du mainteneur)
+
+Rien n'est publié. Dans l'ordre :
+
+1. Nom retenu : `wormsieve` (l'ancien nom de travail était déjà pris sur npm). Le 2026-12-30, il était libre sur
+   npm, PyPI et crates.io, sans dépôt GitHub de ce nom. **À vérifier** : marques et noms de domaine. Un nom
+   n'est réservé qu'à la publication, et npm peut refuser un nom jugé trop proche d'un autre.
+2. Vérifier les licences des dépendances, en particulier celles que le binaire embarque, et joindre leurs
+   mentions.
+3. Créer le dépôt ; protéger `main` (revue, contrôles obligatoires, commits signés) ; activer le
+   signalement privé de vulnérabilités et l'analyse des secrets.
+4. Renseigner `CODEOWNERS`, l'adresse du dépôt dans `docs/examples/wormsieve.yml` et le contact.
+5. Autoriser les demandes de fusion créées par Actions (nécessaire à `nightly-intel`).
+6. Sur PyPI : déclarer l'éditeur de confiance (`release.yml`, environnement `pypi`). Protéger cet
+   environnement par une approbation.
+7. Créer la clé du flux hors dépôt.
+8. Pousser une étiquette `v0.1.0` après avoir mis la version à jour. La version GitHub est créée en brouillon.
+
+Vérifier un fichier publié : `gh attestation verify <fichier> --repo <compte>/<dépôt>` (à confirmer lors de
+la première publication).

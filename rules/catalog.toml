@@ -1,0 +1,514 @@
+# Catalogue des règles (étape 1). Source unique de docs/detections.md.
+# confidence : ioc | behavior | heuristic    status : sourced | to_verify
+# "sourced" = le fait technique sous-jacent a été lu dans une source publique à la date `checked`.
+# implemented = true : le code émet cette règle.
+checked = "2026-12-30"
+
+[sources]
+datadog-chaindrop = "https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/"
+step-chaindrop = "https://www.stepsecurity.io/blog/chaindrop-npm-worm"
+aikido-chaindrop = "https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack"
+step-mini = "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem"
+safedep-tensorlake = "https://safedep.io/blog/tensorlake-npm-compromise-mini-shai-hulud"
+datadog-sh2 = "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/"
+csa-axios = "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-002/"
+snyk-axios = "https://snyk.io/blog/axios-npm-package-compromised-supply-chain-attack-delivers-cross-platform/"
+npm-config = "https://docs.npmjs.com/cli/v12/using-npm/config"
+npm11-config = "https://docs.npmjs.com/cli/v11/using-npm/config"
+npm-provenance = "https://docs.npmjs.com/generating-provenance-statements"
+pnpm-resolution = "https://pnpm.io/settings/dependency-resolution"
+pnpm-build = "https://pnpm.io/settings/build"
+yarnrc = "https://yarnpkg.com/configuration/yarnrc"
+bun-install = "https://bun.com/docs/pm/cli/install"
+claude-hooks = "https://code.claude.com/docs/en/hooks"
+vscode-tasks = "https://code.visualstudio.com/docs/debugtest/tasks"
+gemini-hooks = "https://geminicli.com/docs/hooks/"
+ossf-malicious = "https://github.com/ossf/malicious-packages"
+gh-secure-use = "https://docs.github.com/en/actions/reference/security/secure-use"
+npm-trusted = "https://docs.npmjs.com/trusted-publishers"
+npm-metadata = "https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md"
+
+# --- Phase 1 : prévenir ---
+[[rules]]
+id = "WS-GRD-001"
+implemented = true
+feature = "guard"
+step = 3
+title = "Version publiée depuis moins que le délai configuré (défaut 3 jours)"
+confidence = "heuristic"
+status = "sourced"
+sources = ["snyk-axios", "npm-config"]
+false_positives = "Correctifs urgents : exception datée et motivée."
+
+[[rules]]
+id = "WS-GRD-002"
+implemented = true
+feature = "guard"
+step = 3
+title = "Paquet ou version présent dans le flux IOC"
+confidence = "ioc"
+status = "sourced"
+sources = ["datadog-chaindrop", "csa-axios", "ossf-malicious"]
+false_positives = "Entrée de flux retirée ou périmée."
+
+[[rules]]
+id = "WS-GRD-003"
+implemented = true
+feature = "guard"
+step = 3
+title = "Hook d'installation exécutant un fichier contenu dans le paquet"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-chaindrop", "snyk-axios", "datadog-sh2"]
+false_positives = "esbuild, sharp, node-gyp, puppeteer : liste d'exceptions à vérifier version par version."
+
+[[rules]]
+id = "WS-GRD-004"
+implemented = true
+feature = "guard"
+step = 3
+title = "Dépendance git ou URL distante hors liste blanche"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-mini", "npm-config"]
+false_positives = "Forks internes légitimes."
+
+[[rules]]
+id = "WS-CFG-001"
+implemented = true
+feature = "config-doctor"
+step = 3
+title = "npm : version < 12, min-release-age absent, allow-git ou allow-remote élargis, strict-allow-scripts désactivé"
+confidence = "heuristic"
+status = "sourced"
+sources = ["npm-config", "npm11-config"]
+false_positives = "min-release-age est en jours. Version minimale par clé à vérifier."
+
+[[rules]]
+id = "WS-CFG-002"
+implemented = true
+feature = "config-doctor"
+step = 3
+title = "pnpm : minimumReleaseAge, allowBuilds, strictDepBuilds, trustPolicy, blockExoticSubdeps"
+confidence = "heuristic"
+status = "sourced"
+sources = ["pnpm-resolution", "pnpm-build"]
+false_positives = "minimumReleaseAge est en minutes. onlyBuiltDependencies a été retiré en v11."
+
+[[rules]]
+id = "WS-CFG-003"
+implemented = true
+feature = "config-doctor"
+step = 3
+title = "Yarn : npmMinimalAgeGate, enableScripts, enableHardenedMode, enableImmutableInstalls"
+confidence = "heuristic"
+status = "to_verify"
+sources = ["yarnrc"]
+false_positives = "La page lue documente Yarn 6 en préversion : vérifier pour Yarn 4."
+
+[[rules]]
+id = "WS-CFG-004"
+implemented = true
+feature = "config-doctor"
+step = 3
+title = "Bun : install.minimumReleaseAge, trustedDependencies, --frozen-lockfile"
+confidence = "heuristic"
+status = "sourced"
+sources = ["bun-install"]
+false_positives = "minimumReleaseAge est en secondes ; valeur par défaut ambiguë dans la documentation."
+
+[[rules]]
+id = "WS-TYP-001"
+implemented = true
+feature = "typosquat"
+step = 3
+title = "Nom proche d'un paquet populaire (distance, homoglyphe, portée permutée) et publication récente"
+confidence = "heuristic"
+status = "to_verify"
+sources = []
+false_positives = "Forks et paquets homonymes légitimes."
+
+[[rules]]
+id = "WS-CAP-001"
+implemented = true
+feature = "capability-diff"
+step = 3
+title = "Capacité nouvelle entre N-1 et N (réseau, fichiers, processus, eval, identifiants)"
+confidence = "behavior"
+status = "sourced"
+sources = ["snyk-axios", "step-chaindrop"]
+false_positives = "Nouvelle fonctionnalité annoncée."
+
+[[rules]]
+id = "WS-PRE-001"
+implemented = true
+feature = "pre-commit"
+step = 3
+title = "Commit ajoutant un hook d'agent ou d'éditeur à exécution automatique"
+confidence = "behavior"
+status = "sourced"
+sources = ["claude-hooks", "vscode-tasks", "step-mini"]
+false_positives = "Hooks d'équipe volontaires : à inscrire dans la baseline."
+
+# --- Phase 2 : détecter ---
+[[rules]]
+id = "WS-STA-004"
+implemented = true
+feature = "static"
+step = 4
+title = "Publication npm ou commit automatisé avec accès aux identifiants"
+confidence = "behavior"
+status = "sourced"
+sources = ["aikido-chaindrop"]
+false_positives = "Outils de publication légitimes."
+
+[[rules]]
+id = "WS-STA-005"
+implemented = true
+feature = "static"
+step = 4
+title = "PowerShell avec -ExecutionPolicy Bypass"
+confidence = "heuristic"
+status = "to_verify"
+sources = []
+false_positives = "Scripts d'installation Windows légitimes."
+
+[[rules]]
+id = "WS-CI-002"
+implemented = true
+feature = "ci-hardening"
+step = 4
+title = "pull_request_target qui extrait le code de la PR"
+confidence = "behavior"
+status = "sourced"
+sources = ["gh-secure-use"]
+false_positives = "Aucun usage sûr courant."
+
+[[rules]]
+id = "WS-CI-003"
+implemented = true
+feature = "ci-hardening"
+step = 4
+title = "Jeton de publication permanent ou publication sans OIDC"
+confidence = "heuristic"
+status = "sourced"
+sources = ["npm-trusted"]
+false_positives = "Registres privés sans OIDC."
+
+[[rules]]
+id = "WS-GIT-004"
+implemented = true
+feature = "git-forensics"
+step = 4
+title = "Commit contenant une exécution automatique suspecte, même retirée"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-mini", "aikido-chaindrop"]
+false_positives = "Exemples de test qui citent ces commandes."
+
+[[rules]]
+id = "WS-GIT-005"
+implemented = true
+feature = "git-forensics"
+step = 4
+title = "Commit non signé d'un auteur qui signe d'habitude"
+confidence = "heuristic"
+status = "to_verify"
+sources = []
+false_positives = "Signature oubliée ou autre machine."
+
+[[rules]]
+id = "WS-PRV-002"
+implemented = true
+feature = "provenance"
+step = 4
+title = "Provenance disparue par rapport aux versions précédentes"
+confidence = "behavior"
+status = "to_verify"
+sources = ["npm-provenance"]
+false_positives = "Changement de CI. Champ dist.attestations non décrit dans la documentation lue."
+
+[[rules]]
+id = "WS-IOC-003"
+implemented = true
+feature = "intel"
+step = 2
+title = "Version présente dans le flux, verrouillée ou installée"
+confidence = "ioc"
+status = "sourced"
+sources = ["aikido-chaindrop", "csa-axios", "safedep-tensorlake"]
+false_positives = "Le flux de départ est partiel : son silence ne prouve rien."
+
+[[rules]]
+id = "WS-LIF-003"
+implemented = true
+feature = "lifecycle"
+step = 2
+title = "Dépendance git ou URL distante, ou paquet résolu depuis git"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-mini", "npm-config"]
+false_positives = "Forks internes légitimes."
+
+[[rules]]
+id = "WS-LIF-004"
+implemented = true
+feature = "lifecycle"
+step = 2
+title = "Hook d'installation qui exécute un fichier ou du code en ligne"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-chaindrop", "snyk-axios"]
+false_positives = "esbuild, sharp, node-gyp, puppeteer et les scripts du projet : ramenés à heuristique."
+
+[[rules]]
+id = "WS-INV-001"
+implemented = true
+feature = "inventory"
+step = 2
+title = "Lockfile absent, illisible ou incohérent avec le manifeste"
+confidence = "heuristic"
+status = "sourced"
+sources = ["step-chaindrop"]
+false_positives = "Bibliothèques publiées sans lockfile."
+
+[[rules]]
+id = "WS-IOC-001"
+implemented = true
+feature = "intel"
+step = 2
+title = "Empreinte de chargeur ou de charge connue"
+confidence = "ioc"
+status = "sourced"
+sources = ["datadog-chaindrop", "aikido-chaindrop", "safedep-tensorlake", "step-mini"]
+false_positives = "Une empreinte ne reconnaît que le fichier exact : une variante passe."
+
+[[rules]]
+id = "WS-IOC-002"
+implemented = true
+feature = "intel"
+step = 2
+title = "Domaine, adresse de contrat ou chaîne de commande connue"
+confidence = "ioc"
+status = "sourced"
+sources = ["datadog-chaindrop", "safedep-tensorlake", "step-mini", "csa-axios"]
+false_positives = "Rapports et règles de sécurité qui citent ces indicateurs."
+
+[[rules]]
+id = "WS-LIF-001"
+implemented = true
+feature = "lifecycle"
+step = 2
+title = "Hook preinstall / install / postinstall / prepare ajouté entre deux versions"
+confidence = "behavior"
+status = "sourced"
+sources = ["aikido-chaindrop", "snyk-axios", "step-mini"]
+false_positives = "Ajout d'une étape de compilation native."
+
+[[rules]]
+id = "WS-LIF-002"
+implemented = true
+feature = "lifecycle"
+step = 2
+title = "Lanceur téléchargeant le runtime Bun (setup.mjs, setup_bun.js, dossiers bun-dl-*)"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-chaindrop", "datadog-sh2", "safedep-tensorlake"]
+false_positives = "Outils qui installent Bun volontairement."
+
+[[rules]]
+id = "WS-PER-001"
+implemented = true
+feature = "persistence"
+step = 2
+title = "Claude Code : hook SessionStart dans .claude/settings.json (projet et utilisateur)"
+confidence = "heuristic"
+status = "sourced"
+sources = ["claude-hooks", "step-mini", "datadog-chaindrop"]
+false_positives = "Hooks légitimes. Devient un IOC si la commande vise un script de ver connu."
+
+[[rules]]
+id = "WS-PER-002"
+implemented = true
+feature = "persistence"
+step = 2
+title = "VS Code : tâche runOn folderOpen dans .vscode/tasks.json"
+confidence = "heuristic"
+status = "sourced"
+sources = ["vscode-tasks", "step-mini", "datadog-chaindrop"]
+false_positives = "Tâches de watch volontaires."
+
+[[rules]]
+id = "WS-PER-003"
+implemented = true
+feature = "persistence"
+step = 2
+title = "Scripts déposés : .claude/setup.mjs, .claude/math_init.js, .claude/router_runtime.js, .vscode/setup.mjs"
+confidence = "behavior"
+status = "sourced"
+sources = ["datadog-chaindrop", "step-mini"]
+false_positives = "Un setup.mjs maison : confirmer par empreinte ou contenu."
+
+[[rules]]
+id = "WS-PER-004"
+implemented = true
+feature = "persistence"
+step = 2
+title = "Surveillant de jeton gh-token-monitor (script, systemd utilisateur, LaunchAgent, tâche Windows)"
+confidence = "ioc"
+status = "sourced"
+sources = ["safedep-tensorlake", "datadog-chaindrop", "step-mini"]
+false_positives = "Aucun connu. Le retirer AVANT toute révocation de jeton."
+
+[[rules]]
+id = "WS-PER-005"
+implemented = true
+feature = "persistence"
+step = 2
+title = "Workflow GitHub injecté (secrets exportés en artefact, codeql_analysis.yml contrefait)"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-chaindrop", "step-mini"]
+false_positives = "Workflows CodeQL légitimes : juger le contenu, pas le nom."
+
+[[rules]]
+id = "WS-PER-006"
+implemented = true
+feature = "persistence"
+step = 2
+title = "Gemini CLI : hook SessionStart dans .gemini/settings.json"
+confidence = "heuristic"
+status = "to_verify"
+sources = ["gemini-hooks"]
+false_positives = "Format confirmé, abus par un ver non confirmé. Gemini CLI remplacé par Antigravity CLI le 18/06/2026."
+
+[[rules]]
+id = "WS-PER-007"
+implemented = true
+feature = "persistence"
+step = 2
+title = "Cursor : .cursor/rules/* et .cursor/hooks.json"
+confidence = "heuristic"
+status = "to_verify"
+sources = []
+false_positives = "Documentation officielle non lue (redirection vers un autre domaine)."
+
+[[rules]]
+id = "WS-PER-008"
+implemented = true
+feature = "persistence"
+step = 2
+title = "Persistance générique : hooks git, crontab, fichiers rc du shell, services utilisateur"
+confidence = "heuristic"
+status = "to_verify"
+sources = []
+false_positives = "Très fréquents et légitimes : signaler seulement ce qui lance node, bun ou un téléchargement."
+
+[[rules]]
+id = "WS-STA-001"
+implemented = true
+feature = "static"
+step = 4
+title = "Code obscurci (entropie, tableaux de chaînes encodées) avec accès réseau ou processus"
+confidence = "heuristic"
+status = "sourced"
+sources = ["aikido-chaindrop"]
+false_positives = "Bundles minifiés."
+
+[[rules]]
+id = "WS-STA-002"
+implemented = true
+feature = "static"
+step = 4
+title = "Lecture d'identifiants (.npmrc, .aws, .ssh, gh) ou de la mémoire d'un runner CI"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-chaindrop", "datadog-sh2"]
+false_positives = "SDK cloud et outils de déploiement."
+
+[[rules]]
+id = "WS-STA-003"
+implemented = true
+feature = "static"
+step = 4
+title = "Contrat blockchain interrogé comme canal de commande (eth_call)"
+confidence = "behavior"
+status = "sourced"
+sources = ["datadog-chaindrop", "safedep-tensorlake"]
+false_positives = "Bibliothèques Web3."
+
+[[rules]]
+id = "WS-GIT-001"
+implemented = true
+feature = "git-forensics"
+step = 4
+title = "Commit au nom d'un assistant IA modifiant .claude ou .vscode (ex. message chore: update config)"
+confidence = "behavior"
+status = "sourced"
+sources = ["aikido-chaindrop", "step-chaindrop"]
+false_positives = "Vrais commits d'un assistant IA : comparer le contenu."
+
+[[rules]]
+id = "WS-GIT-002"
+implemented = true
+feature = "git-forensics"
+step = 4
+title = "Branche imitant Dependabot (dependabot/github_actions/format/...)"
+confidence = "behavior"
+status = "sourced"
+sources = ["step-mini", "safedep-tensorlake"]
+false_positives = "Vraies branches Dependabot : vérifier l'auteur et le diff."
+
+[[rules]]
+id = "WS-GIT-003"
+implemented = true
+feature = "git-forensics"
+step = 4
+title = "Même changement poussé sur de nombreuses branches en peu de temps"
+confidence = "heuristic"
+status = "to_verify"
+sources = []
+false_positives = "Scripts de maintenance et rebase en masse."
+
+[[rules]]
+id = "WS-PRV-001"
+implemented = true
+feature = "provenance"
+step = 4
+title = "Rupture de publication (mainteneur, flux, tag git, rafale). Une provenance valide n'innocente pas"
+confidence = "heuristic"
+status = "sourced"
+sources = ["npm-provenance", "step-chaindrop", "safedep-tensorlake"]
+false_positives = "Changement de CI ou de mainteneur annoncé."
+
+[[rules]]
+id = "WS-RCH-001"
+implemented = true
+feature = "reachability"
+step = 4
+title = "Atteignabilité estimée du code suspect (un hook d'installation est toujours atteignable)"
+confidence = "heuristic"
+status = "to_verify"
+sources = []
+false_positives = "Imports dynamiques : annoncer « incertain »."
+
+[[rules]]
+id = "WS-CI-001"
+implemented = true
+feature = "ci-hardening"
+step = 4
+title = "Action non épinglée au SHA, permissions larges, pull_request_target risqué, jeton permanent"
+confidence = "heuristic"
+status = "sourced"
+sources = ["gh-secure-use"]
+false_positives = "Actions internes."
+
+[[rules]]
+id = "WS-RUN-001"
+feature = "ci-runtime"
+step = 5
+title = "Connexion vers un domaine du flux IOC pendant l'installation"
+confidence = "ioc"
+status = "sourced"
+sources = ["step-mini", "datadog-chaindrop"]
+false_positives = "Bac à sable de recherche."

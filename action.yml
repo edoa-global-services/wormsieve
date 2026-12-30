@@ -1,0 +1,27 @@
+name: WormSieve scan
+description: Static, read-only supply-chain scan with SARIF upload. The scanned code is never executed.
+inputs:
+  path:
+    description: Folder to scan, relative to the workspace
+    default: "."
+  fail-on:
+    description: ioc, behavior, heuristic or never
+    default: behavior
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+    - name: Scan
+      shell: bash
+      # Inputs go through variables: they are never pasted into the script.
+      env:
+        WS_PATH: ${{ inputs.path }}
+        WS_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        uv run --no-config --no-env-file --frozen --no-dev --project "$GITHUB_ACTION_PATH" \
+          wormsieve ci --output "$RUNNER_TEMP/wormsieve.sarif" --fail-on "$WS_FAIL_ON" -- "$WS_PATH"
+    - name: Upload SARIF
+      if: always() && hashFiles(format('{0}/wormsieve.sarif', runner.temp)) != ''
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      with:
+        sarif_file: ${{ runner.temp }}/wormsieve.sarif
