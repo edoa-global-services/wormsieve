@@ -2,7 +2,22 @@
 
 Scanner défensif local contre les paquets malveillants et les vers de l'écosystème npm.
 
-**État : version de travail, non publiée.** Licence [Apache-2.0](LICENSE). Aucun outil ne détecte tout : lire [les limites](docs/limitations.md).
+**État : première version (0.1.0), jeune et peu éprouvée.** Licence [Apache-2.0](LICENSE). Aucun outil ne détecte tout : lire [les limites](docs/limitations.md).
+
+## Installer
+
+Programme prêt à lancer pour Windows, Linux et macOS : page
+[Releases](https://github.com/edoa-global-services/wormsieve/releases/latest). Les programmes ne sont pas signés
+par Microsoft ni par Apple : le système peut afficher un avertissement au premier lancement.
+
+Avec [uv](https://docs.astral.sh/uv/) et git :
+
+```
+uv tool install git+https://github.com/edoa-global-services/wormsieve@v0.1.0
+wormsieve scan <dossier>
+```
+
+Il n'est pas encore sur PyPI : `pip install wormsieve` ne l'installe pas.
 
 ## Ce qui sort de la machine
 

@@ -58,6 +58,7 @@ jobs:
   publish-pypi:
     needs: [build, binaries]
     runs-on: ubuntu-latest
+    if: vars.PYPI_PUBLISH == 'true' # set it once trusted publishing exists on PyPI
     environment: pypi # protect it with a required reviewer
     permissions:
       id-token: write # PyPI trusted publishing: no stored token
@@ -66,7 +67,7 @@ jobs:
         with: {name: dist, path: dist}
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
   github-release:
-    needs: [publish-pypi]
+    needs: [build, binaries]
     runs-on: ubuntu-latest
     permissions:
       contents: write

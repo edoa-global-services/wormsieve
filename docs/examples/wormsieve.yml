@@ -1,4 +1,4 @@
-# Exemple à copier dans .github/workflows/ de VOTRE dépôt. Remplacer OWNER/wormsieve et SHA.
+# Exemple à copier dans .github/workflows/ de VOTRE dépôt. Remplacer SHA par le commit de la version voulue.
 name: wormsieve
 on:
   pull_request:
@@ -17,4 +17,4 @@ jobs:
         with:
           fetch-depth: 0 # historique complet pour l'analyse git
           persist-credentials: false
-      - uses: OWNER/wormsieve@SHA
+      - uses: edoa-global-services/wormsieve@SHA
