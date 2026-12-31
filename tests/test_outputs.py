@@ -254,3 +254,9 @@ def test_action_file_is_pinned_and_safe() -> None:
                 assert len(row.split("@")[1].split()[0]) == 40, row
         for block in text.split("run: |")[1:]:
             assert "${{" not in block.split("\n    - ")[0]
+
+
+def test_cyclonedx_has_a_stable_serial_number() -> None:
+    first, second = formats.cyclonedx([]), formats.cyclonedx([])
+    assert first == second
+    assert json.loads(first)["serialNumber"].startswith("urn:uuid:")

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "wormsieve"
-version = "0.1.1"
+version = "0.1.2"
 description = "Defensive scanner for malicious packages and supply-chain worms"
 requires-python = ">=3.11"
 license = "Apache-2.0"

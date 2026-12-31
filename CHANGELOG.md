@@ -1,6 +1,9 @@
 # Changements
 
-## 0.1.1 (2026-12-31)
+## 0.1.2 (2026-12-31)
+- Ajoute le numéro de série au CycloneDX, exigé par les attestations GitHub.
+
+## 0.1.1 (étiquetée, non publiée)
 - Corrige l'exemple de workflow. La 0.1.0 a été étiquetée mais jamais publiée.
 
 ## 0.1.0 (étiquetée, non publiée)

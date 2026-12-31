@@ -5,6 +5,7 @@ import json
 import re
 import textwrap
 import tomllib
+import uuid
 from collections.abc import Sequence
 from importlib import resources
 from pathlib import Path
@@ -236,9 +237,12 @@ def cyclonedx(packages: Sequence[Package]) -> str:
         if package.version:
             entry["version"] = package.version
         listed[entry["purl"]] = entry
+    # derived from the content so the output stays deterministic; some consumers require it
+    serial = uuid.uuid5(uuid.NAMESPACE_URL, "\n".join(sorted(listed)))
     document = {
         "bomFormat": "CycloneDX",
         "specVersion": "1.6",
+        "serialNumber": f"urn:uuid:{serial}",
         "version": 1,
         "metadata": {
             "tools": {"components": [{"type": "application", "name": "wormsieve", "version": __version__}]}
