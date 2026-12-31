@@ -2,7 +2,7 @@
 
 Scanner défensif local contre les paquets malveillants et les vers de l'écosystème npm.
 
-**État : première version (0.1.0), jeune et peu éprouvée.** Licence [Apache-2.0](LICENSE). Aucun outil ne détecte tout : lire [les limites](docs/limitations.md).
+**État : première version (0.1.1), jeune et peu éprouvée.** Licence [Apache-2.0](LICENSE). Aucun outil ne détecte tout : lire [les limites](docs/limitations.md).
 
 ## Installer
 
@@ -13,7 +13,7 @@ par Microsoft ni par Apple : le système peut afficher un avertissement au premi
 Avec [uv](https://docs.astral.sh/uv/) et git :
 
 ```
-uv tool install git+https://github.com/edoa-global-services/wormsieve@v0.1.0
+uv tool install git+https://github.com/edoa-global-services/wormsieve@v0.1.1
 wormsieve scan <dossier>
 ```
 
