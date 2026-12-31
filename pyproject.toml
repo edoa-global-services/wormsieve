@@ -4,12 +4,26 @@ build-backend = "hatchling.build"
 
 [project]
 name = "wormsieve"
-version = "0.1.2"
+version = "0.1.3"
 description = "Defensive scanner for malicious packages and supply-chain worms"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
+readme = "README.md"
+keywords = ["security", "supply-chain", "npm", "malware", "scanner", "sarif", "sbom"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
 dependencies = ["pyyaml>=6.0.2", "cryptography>=45"]
+
+[project.urls]
+Homepage = "https://github.com/edoa-global-services/wormsieve"
+Issues = "https://github.com/edoa-global-services/wormsieve/issues"
+Changelog = "https://github.com/edoa-global-services/wormsieve/blob/main/CHANGELOG.md"
 
 [project.scripts]
 wormsieve = "wormsieve.cli:main"

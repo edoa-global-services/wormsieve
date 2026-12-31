@@ -2,7 +2,7 @@
 
 Scanner défensif local contre les paquets malveillants et les vers de l'écosystème npm.
 
-**État : première version (0.1.2), jeune et peu éprouvée.** Licence [Apache-2.0](LICENSE). Aucun outil ne détecte tout : lire [les limites](docs/limitations.md).
+**État : première version (0.1.3), jeune et peu éprouvée.** Licence [Apache-2.0](https://github.com/edoa-global-services/wormsieve/blob/main/LICENSE). Aucun outil ne détecte tout : lire [les limites](https://github.com/edoa-global-services/wormsieve/blob/main/docs/limitations.md).
 
 ## Installer
 
@@ -10,14 +10,12 @@ Programme prêt à lancer pour Windows, Linux et macOS : page
 [Releases](https://github.com/edoa-global-services/wormsieve/releases/latest). Les programmes ne sont pas signés
 par Microsoft ni par Apple : le système peut afficher un avertissement au premier lancement.
 
-Avec [uv](https://docs.astral.sh/uv/) et git :
+Avec Python 3.11 ou plus récent :
 
 ```
-uv tool install git+https://github.com/edoa-global-services/wormsieve@v0.1.2
+pip install wormsieve
 wormsieve scan <dossier>
 ```
-
-Il n'est pas encore sur PyPI : `pip install wormsieve` ne l'installe pas.
 
 ## Ce qui sort de la machine
 
@@ -29,7 +27,7 @@ Un rapport n'est écrit que dans le fichier donné par `--output`, qui doit ne p
 modifient le projet ou les réglages demandent `--apply` et une confirmation.
 
 Codes de retour : 0 rien au-dessus du seuil, 1 constats, 2 erreur ou refus. GitHub Actions :
-[exemple de workflow](docs/examples/wormsieve.yml).
+[exemple de workflow](https://github.com/edoa-global-services/wormsieve/blob/main/docs/examples/wormsieve.yml).
 
 ## Utilisation
 
@@ -67,9 +65,9 @@ expires = 2027-01-15
 Limites du contrôle : registre public npm seulement (pas de registre privé), pas de workspaces en
 simulation, paquets natifs à reconstruire soi-même (`npm rebuild`) puisque leurs scripts sont désactivés.
 
-- [Modèle de menaces](docs/threat-model.md)
-- [Règles et sources](docs/detections.md)
-- [Arborescence cible](docs/arborescence.md)
+- [Modèle de menaces](https://github.com/edoa-global-services/wormsieve/blob/main/docs/threat-model.md)
+- [Règles et sources](https://github.com/edoa-global-services/wormsieve/blob/main/docs/detections.md)
+- [Arborescence cible](https://github.com/edoa-global-services/wormsieve/blob/main/docs/arborescence.md)
 
 Développement : `uv sync` puis `uv run pytest --cov`. Sous Windows, si le chemin du projet est très
 long, placer l'environnement ailleurs avec `UV_PROJECT_ENVIRONMENT`.
@@ -77,6 +75,6 @@ long, placer l'environnement ailleurs avec `UV_PROJECT_ENVIRONMENT`.
 Cet outil n'est ni un test d'intrusion ni une garantie de sécurité.
 
 ## Documents
-[Limites](docs/limitations.md) · [Menaces](docs/threat-model.md) · [Règles](docs/detections.md) ·
-[Mesures](docs/benchmarks.md) · [Comparaison](docs/comparison.md) · [Flux](docs/intel-process.md) ·
-[Publication](docs/release.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md)
+[Limites](https://github.com/edoa-global-services/wormsieve/blob/main/docs/limitations.md) · [Menaces](https://github.com/edoa-global-services/wormsieve/blob/main/docs/threat-model.md) · [Règles](https://github.com/edoa-global-services/wormsieve/blob/main/docs/detections.md) ·
+[Mesures](https://github.com/edoa-global-services/wormsieve/blob/main/docs/benchmarks.md) · [Comparaison](https://github.com/edoa-global-services/wormsieve/blob/main/docs/comparison.md) · [Flux](https://github.com/edoa-global-services/wormsieve/blob/main/docs/intel-process.md) ·
+[Publication](https://github.com/edoa-global-services/wormsieve/blob/main/docs/release.md) · [Sécurité](https://github.com/edoa-global-services/wormsieve/blob/main/SECURITY.md) · [Contribuer](https://github.com/edoa-global-services/wormsieve/blob/main/CONTRIBUTING.md)

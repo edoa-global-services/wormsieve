@@ -1,5 +1,9 @@
 # Changements
 
+## 0.1.3 (2026-12-31)
+- Première version sur PyPI, avec sa fiche de projet.
+- La collecte nocturne garde une seule proposition ouverte.
+
 ## 0.1.2 (2026-12-31)
 - Ajoute le numéro de série au CycloneDX, exigé par les attestations GitHub.
 
