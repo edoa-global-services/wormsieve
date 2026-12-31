@@ -17,6 +17,8 @@ from wormsieve.intel.feed import Feed, load_builtin
 
 URL = "https://api.osv.dev/v1/query"
 Query = Callable[[str], Any]
+# npm's own replacement package for a removed one: not a malicious version.
+PLACEHOLDERS = frozenset({"0.0.1-security", "0.0.1-security.0"})
 
 
 def query_osv(name: str) -> Any:
@@ -37,7 +39,7 @@ def candidates(feed: Feed, query: Query) -> list[dict[str, Any]]:
             if not str(advisory.get("id", "")).startswith("MAL-"):
                 continue
             listed = {v for a in advisory.get("affected", []) for v in a.get("versions", [])}
-            missing = sorted(listed - versions)
+            missing = sorted(listed - versions - PLACEHOLDERS)
             if missing:
                 found.append(
                     {

@@ -1,8 +1,8 @@
 # Flux IOC de départ. PARTIEL : il ne contient pas toutes les versions compromises.
 # confidence : confirmed (valeur lue telle quelle sur la page source) | reported
 schema: 1
-sequence: 1
-generated: 2026-12-30
+sequence: 2
+generated: 2026-12-31
 indicators:
   - id: IOC-0001
     type: package
@@ -127,11 +127,12 @@ indicators:
   - id: IOC-0013
     type: package
     value: '@or-sdk/invitations'
-    versions: ['1.4.9']
+    versions: ['1.4.8', '1.4.9', '1.4.10']
     campaign: chaindrop
     date: 2026-08-04
     sources:
       - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack
+      - https://osv.dev/vulnerability/MAL-2026-11702
     confidence: confirmed
     review_after: 2027-03-31
   - id: IOC-0014
@@ -178,11 +179,15 @@ indicators:
   - id: IOC-0018
     type: package
     value: 'plain-crypto-js'
-    versions: ['4.2.1']
+    # 4.2.0 ne contenait pas de code malveillant (leurre), mais 4.2.1 réécrit son package.json
+    # pour se faire passer pour 4.2.0 : la trouver installée reste un signe de compromission.
+    versions: ['4.2.0', '4.2.1']
     campaign: axios-2026-03
     date: 2026-03-31
     sources:
       - https://snyk.io/blog/axios-npm-package-compromised-supply-chain-attack-delivers-cross-platform/
+      - https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan
+      - https://osv.dev/vulnerability/MAL-2026-2306
     confidence: confirmed
     review_after: 2027-03-31
   - id: IOC-0019

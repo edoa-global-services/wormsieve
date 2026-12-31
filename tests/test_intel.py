@@ -32,6 +32,10 @@ def test_builtin_feed_is_well_formed() -> None:
     assert len(feed.indicators) == 52
     assert feed.match_package("npm", "keyv", "6.0.0")
     assert not feed.match_package("npm", "keyv", "5.0.0")
+    for version in ("1.4.8", "1.4.9", "1.4.10"):
+        assert feed.match_package("npm", "@or-sdk/invitations", version)
+    assert feed.match_package("npm", "plain-crypto-js", "4.2.0")
+    assert not feed.match_package("npm", "plain-crypto-js", "0.0.1-security")
     assert not feed.match_package("pypi", "keyv", "6.0.0")
     assert feed.match_text("POST https://NPM-CACHE.com/router")
     assert feed.match_hash("9FC2570B7CEF51C1B8DF116D144D11FF4096357BE7D2C4C6367CFC2509CF1BCC")

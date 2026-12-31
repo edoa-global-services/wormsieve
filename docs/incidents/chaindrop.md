@@ -22,7 +22,7 @@ Premier indicateur daté du 2026-08-04.
 | IOC-0010 | package | `@cacheable/net 2.1.1` | confirmed |
 | IOC-0011 | package | `ecto 5.0.1` | confirmed |
 | IOC-0012 | package | `@deliveroo/reevent 1.0.1` | confirmed |
-| IOC-0013 | package | `@or-sdk/invitations 1.4.9` | confirmed |
+| IOC-0013 | package | `@or-sdk/invitations 1.4.8, 1.4.9, 1.4.10` | confirmed |
 | IOC-0014 | package | `@picsart/ai-sdk 3.32.2` | confirmed |
 | IOC-0015 | package | `@qlik/embed-runtime 1.6.4` | confirmed |
 | IOC-0016 | package | `picasso.js 2.11.6` | confirmed |
@@ -43,5 +43,6 @@ Premier indicateur daté du 2026-08-04.
 
 ## Sources
 
+- https://osv.dev/vulnerability/MAL-2026-11702
 - https://securitylabs.datadoghq.com/articles/npm-worm-compromises-popular-npm-packages/
 - https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack

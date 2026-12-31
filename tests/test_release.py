@@ -55,7 +55,7 @@ def test_collector_proposes_only_missing_malicious_versions(
     def query(name: str) -> Any:
         if name != "axios":
             return {}
-        versions = [{"versions": ["1.14.1", "9.9.9"]}]
+        versions = [{"versions": ["1.14.1", "9.9.9", "0.0.1-security"]}]
         return {
             "vulns": [
                 {"id": "MAL-1", "affected": versions},
