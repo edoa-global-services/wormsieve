@@ -1,0 +1,20 @@
+[
+  {
+    "package": "@or-sdk/invitations",
+    "versions": [
+      "1.4.10",
+      "1.4.8"
+    ],
+    "advisory": "MAL-2026-11702",
+    "source": "https://osv.dev/vulnerability/MAL-2026-11702"
+  },
+  {
+    "package": "plain-crypto-js",
+    "versions": [
+      "0.0.1-security",
+      "4.2.0"
+    ],
+    "advisory": "MAL-2026-2306",
+    "source": "https://osv.dev/vulnerability/MAL-2026-2306"
+  }
+]
