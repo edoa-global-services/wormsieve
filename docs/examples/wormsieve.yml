@@ -17,4 +17,4 @@ jobs:
         with:
           fetch-depth: 0 # historique complet pour l'analyse git
           persist-credentials: false
-      - uses: edoa-global-services/wormsieve@e12fc77a932ca61e1af027236820df0dcd261425 # v0.1.2
+      - uses: edoa-global-services/wormsieve@3308262d6bd35b40ba689a21653f177cf5ae677a # v0.1.3

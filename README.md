@@ -2,7 +2,7 @@
 
 Scanner défensif local contre les paquets malveillants et les vers de l'écosystème npm.
 
-**État : première version (0.1.3), jeune et peu éprouvée.** Licence [Apache-2.0](https://github.com/edoa-global-services/wormsieve/blob/main/LICENSE). Aucun outil ne détecte tout : lire [les limites](https://github.com/edoa-global-services/wormsieve/blob/main/docs/limitations.md).
+**État : première série de versions (0.1.4), jeune et peu éprouvée.** Licence [Apache-2.0](https://github.com/edoa-global-services/wormsieve/blob/main/LICENSE). Aucun outil ne détecte tout : lire [les limites](https://github.com/edoa-global-services/wormsieve/blob/main/docs/limitations.md).
 
 ## Installer
 

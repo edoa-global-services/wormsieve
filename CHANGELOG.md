@@ -1,6 +1,6 @@
 # Changements
 
-## Non publié
+## 0.1.4 (2026-12-31)
 - Flux (séquence 2) : ajoute `@or-sdk/invitations` 1.4.8 et 1.4.10, et `plain-crypto-js` 4.2.0.
 - La collecte nocturne ne propose plus les paquets de remplacement de npm (`0.0.1-security`).
 

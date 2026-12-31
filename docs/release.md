@@ -1,6 +1,6 @@
 # Première publication (actions du mainteneur)
 
-La 0.1.2 est publiée sur GitHub (pas sur PyPI). Étapes, dont celles déjà faites :
+Les versions sont publiées sur GitHub et, depuis la 0.1.3, sur PyPI. Étapes, dont celles déjà faites :
 
 1. Nom retenu : `wormsieve` (l'ancien nom de travail était déjà pris sur npm). Le 2026-12-30, il était libre sur
    npm, PyPI et crates.io, sans dépôt GitHub de ce nom. **À vérifier** : marques et noms de domaine. Un nom
@@ -15,7 +15,8 @@ La 0.1.2 est publiée sur GitHub (pas sur PyPI). Étapes, dont celles déjà fai
 6. Sur PyPI : déclarer l'éditeur de confiance (`release.yml`, environnement `pypi`). Protéger cet
    environnement par une approbation.
 7. Créer la clé du flux hors dépôt.
-8. Pousser une étiquette `v0.1.0` après avoir mis la version à jour. La version GitHub est créée en brouillon.
+8. Pour publier : mettre la version à jour, pousser une étiquette `vX.Y.Z`, approuver l'environnement `pypi`,
+   puis publier le brouillon de version GitHub.
 
 Vérifier un fichier publié : `gh attestation verify <fichier> --repo <compte>/<dépôt>` (à confirmer lors de
 la première publication).
