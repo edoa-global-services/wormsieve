@@ -18,4 +18,5 @@ appréciation, pas un fait sourcé.
 revenus visés viennent des services. Choisir B si la priorité est d'empêcher un concurrent d'en faire un
 service fermé. Changer de licence plus tard demande l'accord de tous les contributeurs.
 
-Dépendances à vérifier avant publication : PyYAML, cryptography, et PyInstaller (utilisé pour le binaire).
+Dépendances (métadonnées lues le 2026-12-31) : PyYAML MIT, cryptography Apache-2.0 ou BSD-3-Clause, cffi MIT-0,
+pycparser BSD-3-Clause, PyInstaller GPL 2 avec une exception pour les exécutables produits (à faire confirmer).

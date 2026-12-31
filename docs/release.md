@@ -5,8 +5,9 @@ Rien n'est publié. Dans l'ordre :
 1. Nom retenu : `wormsieve` (l'ancien nom de travail était déjà pris sur npm). Le 2026-12-30, il était libre sur
    npm, PyPI et crates.io, sans dépôt GitHub de ce nom. **À vérifier** : marques et noms de domaine. Un nom
    n'est réservé qu'à la publication, et npm peut refuser un nom jugé trop proche d'un autre.
-2. Vérifier les licences des dépendances, en particulier celles que le binaire embarque, et joindre leurs
-   mentions.
+2. Les mentions des composants embarqués sont générées à chaque construction
+   (`scripts/gen_notices.py`) et publiées avec le binaire. Le texte des licences des composants compilés
+   dans `cryptography` n'y figure pas, seulement leurs noms : **à vérifier** par un juriste.
 3. Créer le dépôt ; protéger `main` (revue, contrôles obligatoires, commits signés) ; activer le
    signalement privé de vulnérabilités et l'analyse des secrets.
 4. Renseigner `CODEOWNERS`, l'adresse du dépôt dans `docs/examples/wormsieve.yml` et le contact.

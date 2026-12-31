@@ -2,8 +2,10 @@ import base64
 import datetime as dt
 import io
 import json
+import re
 import sys
 import urllib.request
+from importlib.metadata import distribution
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +20,7 @@ from wormsieve.intel.feed import Feed, load_builtin
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import collect_intel  # noqa: E402
+import gen_notices  # noqa: E402
 
 
 def signed(document: Any, key: Ed25519PrivateKey) -> tuple[bytes, str, bytes]:
@@ -98,3 +101,17 @@ def test_incident_sheets_match_the_feed() -> None:
 
     for name, text in gen_incidents.render(load_builtin()).items():
         assert (ROOT / "docs" / "incidents" / f"{name}.md").read_text(encoding="utf-8") == text, name
+
+
+def test_notices_cover_every_runtime_dependency() -> None:
+    pending, needed = ["pyyaml", "cryptography"], set()
+    while pending:
+        name = pending.pop()
+        needed.add(name)
+        for requirement in distribution(name).requires or []:
+            if "extra ==" not in requirement and "python_full_version < " not in requirement:
+                pending.append(re.split(r"[^A-Za-z0-9_.-]", requirement)[0])
+    assert needed == set(gen_notices.RUNTIME)
+    text = gen_notices.notices(gen_notices.RUNTIME)
+    assert all(f"{name} {distribution(name).version}" in text for name in needed)
+    assert "PYTHON SOFTWARE FOUNDATION" in text and "openssl " in text

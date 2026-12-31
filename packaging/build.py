@@ -36,6 +36,9 @@ def main(name: str) -> None:
                 f"{ROOT / 'rules' / 'catalog.toml'}:wormsieve/data",
             ]
         )
+    notices = out / f"{name}.THIRD_PARTY_NOTICES.txt"
+    script = str(ROOT / "scripts" / "gen_notices.py")
+    subprocess.run([sys.executable, script, str(notices)], check=True)  # noqa: S603 - our own script
     binary = shutil.which(str(out / name))
     if not binary:
         raise SystemExit("binaire absent")
