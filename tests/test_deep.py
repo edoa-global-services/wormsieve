@@ -237,7 +237,8 @@ def test_history_bursts(tmp_path: Path) -> None:
         run_git(tmp_path, "checkout", "-q", "-b", f"b{i}", "main")
         write(tmp_path, ".vscode/tasks.json", {"tasks": []})
         run_git(tmp_path, "add", "-A")
-        run_git(tmp_path, "commit", "-qm", "same")
+        # distinct dates: identical commits made within one second would share a single hash
+        run_git(tmp_path, "commit", "-qm", "same", f"--date=2026-12-01T10:0{i}:00+00:00")
         run_git(tmp_path, "checkout", "-q", "main")
     assert {f.rule_id for f in git_forensics.analyze_history(tmp_path).findings} == {"WS-GIT-003"}
 

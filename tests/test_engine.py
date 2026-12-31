@@ -1,6 +1,6 @@
 import asyncio
 import datetime as dt
-import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -150,7 +150,7 @@ def make_link(target: Path, link: Path) -> None:
     try:
         link.symlink_to(target, target_is_directory=target.is_dir())
     except OSError:
-        if os.name != "nt" or not target.is_dir():
+        if sys.platform != "win32" or not target.is_dir():
             pytest.skip("liens non disponibles")
         import _winapi
 
