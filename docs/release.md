@@ -1,6 +1,6 @@
 # Première publication (actions du mainteneur)
 
-Rien n'est publié. Dans l'ordre :
+La 0.1.2 est publiée sur GitHub (pas sur PyPI). Étapes, dont celles déjà faites :
 
 1. Nom retenu : `wormsieve` (l'ancien nom de travail était déjà pris sur npm). Le 2026-12-30, il était libre sur
    npm, PyPI et crates.io, sans dépôt GitHub de ce nom. **À vérifier** : marques et noms de domaine. Un nom
